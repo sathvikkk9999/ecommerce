@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce_db
+    driver-class-name: org.postgresql.Driver
+    username: ecommerce_user
+    password: ecommerce_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+          resourceserver:
+            jwt:
+              issuer-uri: http://localhost:8080/realms/ecommerce
+
+keycloak:
+  auth-server-url: http://localhost:8080
+  realm: ecommerce
+  resource: ecommerce-backend
+  credentials:
+    secret: lpeMVCnCQi5PWDIXNM5G8hcWfmXdNWJf
+  public-client: false
+
+cors:
+  allowed-origins: http://localhost:3000
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: Authorization,Content-Type,Accept
+  allow-credentials: true
+
+#jpa:
+#  hibernate:
+#    ddl-auto: update   # ✅ this creates/updates tables
+#  show-sql: true       # optional: logs SQL in console
+#

@@ -1,0 +1,22 @@
+./kc.sh start \
+  --http-enabled=true \
+  --http-port=8080 \
+  --hostname-strict=false \
+  --db-url=jdbc:postgresql://localhost:5432/keycloak_db \
+  --db-username=keycloak_user \
+  --db-password=keycloak_pass \
+  --optimized
+
+
+
+grant_type:password
+client_id:ecommerce-backend
+client_secret:lpeMVCnCQi5PWDIXNM5G8hcWfmXdNWJf
+username:superadmin
+password:admin
+
+http://localhost:8080/realms/ecommerce/protocol/openid-connect/token --> to get
+
+
+
+http://localhost:8080/realms/ecommerce/.well-known/openid-configuration ---> to get all urls

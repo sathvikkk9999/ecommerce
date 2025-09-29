@@ -1,0 +1,207 @@
+
+AdminController.java
+Purpose: Platform admin operations
+
+GET /admin/dashboard/stats: Returns DashboardStatsDTO with system statistics
+
+GET /admin/products: All products across tenants (paginated)
+
+GET /admin/users: All users (paginated)
+
+GET /admin/tenant-users: Users filtered by tenant
+
+
+
+TenantController.java
+Purpose: Tenant management (Platform admin only)
+
+POST /tenants: Create simple tenant
+
+POST /tenants/with-admin: Create tenant with Keycloak admin user
+
+DELETE /tenants/{id}: Delete tenant and all related data
+
+PUT /tenants/{id}: Update tenant information
+
+GET /tenants: List all tenants (admin only)
+
+GET /tenants/public: Public tenant list (no auth required)
+
+
+
+ProductController.java
+Purpose: Tenant-specific product management
+URL Pattern: /{tenant}/products/**
+
+POST /{tenant}/products: Add product (TENANT_ADMIN only)
+
+PUT /{tenant}/products/{id}: Update product (TENANT_ADMIN only)
+
+DELETE /{tenant}/products/{id}: Delete product (TENANT_ADMIN only)
+
+GET /{tenant}/products: List tenant products (paginated)
+
+GET /{tenant}/products/category/{category}: Products by category
+
+GET /{tenant}/products/search: Search within tenant products
+
+validateTenantOwnership(): Ensures user can only access their tenant
+
+
+
+OrderController.java
+Purpose: Tenant-specific order management
+URL Pattern: /{tenant}/orders/**
+
+POST /{tenant}/orders: Create order within tenant context
+
+GET /{tenant}/orders: Get user's orders for specific tenant (paginated)
+
+
+
+ShopController.java
+Purpose: Global shopping across all tenants
+URL Pattern: /shop/**
+
+GET /shop/products: All products from all tenants (paginated)
+
+GET /shop/products/category/{category}: Global category filtering
+
+GET /shop/products/search: Global product search
+
+GET /shop/tenants: List all brands/tenants
+
+POST /shop/orders: Create order with products from multiple tenants
+
+
+
+AuthController.java
+Purpose: Authentication and user information
+
+GET /auth/user: Returns current user info from JWT + database sync
+
+
+
+UserController.java
+Purpose: User-specific operations within tenant context
+URL Pattern: /{tenant}/**
+
+POST /{tenant}/favourites/{productId}: Add product to favorites
+
+DELETE /{tenant}/favourites/{productId}: Remove from favorites
+
+GET /{tenant}/favourites: List user's favorite products
+
+GET /{tenant}/users/profile: User profile information
+
+GET /{tenant}/users/roles: User's roles from JWT
+
+
+
+GreetingController.java
+Purpose: Health check endpoint
+
+GET /hello: Simple health check (no authentication required)
+
+
+
+
+TestController.java
+Purpose: Testing Keycloak integration
+
+POST /test/keycloak: Test Keycloak user creation (PLATFORM_ADMIN only)
+
+
+
+
+UtilityController.java
+Purpose: Administrative utilities
+
+POST /utility/fix-user-tenant-associations: Fixes user-tenant relationships (PLATFORM_ADMIN only)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMPLETE API ENDPOINT SUMMARY
+Public Endpoints (No Auth)
+GET /hello
+
+GET /tenants/public
+
+Admin Endpoints (PLATFORM_ADMIN)
+GET /admin/dashboard/stats
+
+GET /admin/products
+
+GET /admin/users
+
+GET /admin/tenant-users
+
+POST /tenants
+
+POST /tenants/with-admin
+
+DELETE /tenants/{id}
+
+PUT /tenants/{id}
+
+GET /tenants
+
+POST /test/keycloak
+
+POST /utility/fix-user-tenant-associations
+
+Tenant Admin Endpoints (TENANT_ADMIN)
+POST /{tenant}/products
+
+PUT /{tenant}/products/{id}
+
+DELETE /{tenant}/products/{id}
+
+User Endpoints (USER/TENANT_ADMIN)
+GET /auth/user
+
+GET /{tenant}/products
+
+GET /{tenant}/products/category/{category}
+
+GET /{tenant}/products/search
+
+POST /{tenant}/orders
+
+GET /{tenant}/orders
+
+POST /{tenant}/favourites/{productId}
+
+DELETE /{tenant}/favourites/{productId}
+
+GET /{tenant}/favourites
+
+GET /{tenant}/users/profile
+
+GET /{tenant}/users/roles
+
+GET /shop/products
+
+GET /shop/products/category/{category}
+
+GET /shop/products/search
+
+GET /shop/tenants
+
+POST /shop/orders
+
